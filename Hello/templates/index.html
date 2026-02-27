@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home{% endblock title %}
+
+{% block body %}
+
+
+<!-- Carousel Section -->
+ <div class="container-fluid px-0 py-0">
+<div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="{% static '01.avif' %}" class="img-fluid w-100" style="height: calc(100vh); object-fit: cover;" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="{% static '5.avif' %}" class="img-fluid w-100" style="height: calc(100vh) ; object-fit: cover;" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="{% static '4.avif' %}" class="img-fluid w-100" style="height: calc(100vh ) ; object-fit: cover;" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="{% static '6.avif' %}" class="img-fluid w-100" style="height: calc(100vh) ; object-fit: cover;" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="{% static '7.avif' %}" class="img-fluid w-100" style="height: calc(100vh ); object-fit: cover;" alt="...">
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="upload-box" id="dropArea">
+  <h1>Visualization of Data</h1>
+  <p class="title">Meaningful insights from data</p>
+  <p class="title">Drag & Drop CSV here</p>
+  <p class="or">or</p>
+
+  <input type="file" id="fileInput" accept=".csv" hidden>
+
+  <button id="selectBtn">Select File</button>
+
+  <p class="file-name" id="fileName">No file selected</p>
+</div>
+
+<div id="tableContainer" style="margin-top:50px; " class="table-section">
+</div>
+<div id = "tableContainer"></div>
+
+  {% if graph %}
+    <h3>Generated Graph</h3>
+    <img src="data:image/png;base64,{{ graph }}" alt="CSV Graph">
+  {% endif %}
+  
+{% endblock %}
+
